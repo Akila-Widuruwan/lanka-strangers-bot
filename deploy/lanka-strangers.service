@@ -1,0 +1,32 @@
+[Unit]
+Description=Lanka Strangers Telegram bot (@strangerlk_bot)
+Documentation=https://github.com/Akila-Widuruwan/lanka-strangers-bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# @APP_USER@ and @APP_DIR@ are replaced by deploy/install.sh.
+User=@APP_USER@
+Group=@APP_USER@
+WorkingDirectory=@APP_DIR@
+EnvironmentFile=@APP_DIR@/.env
+ExecStart=@APP_DIR@/.venv/bin/python -m bot
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+# Run one process only: the bot uses long polling + SQLite.
+# Hardening: everything is read-only except the data dir and the asset stamp.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=@APP_DIR@/data @APP_DIR@/assets
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

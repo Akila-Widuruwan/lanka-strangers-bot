@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local data
+data/*
+!data/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Local stamp for the uploaded bot profile photo
+assets/.profile_photo.sha256
+
+# WorkBuddy media sidecars
+*.miora
+
+# WorkBuddy media sidecars
+*.miora

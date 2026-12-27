@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+data
+tests
+requirements-dev.txt
+pytest.ini
+README.md
+assets/.profile_photo.sha256
+*.miora
+*.miora
